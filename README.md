@@ -1,56 +1,87 @@
-# Welcome to your Expo app 👋
+Personal Expense Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native mobile application built with Expo (TypeScript) and SQLite (expo-sqlite) for local relational data storage. This application allows users to manage their daily expenses, track total spending by category, search transactions, and persist data locally on the device using SQLite queries.
 
-## Get started
+Developed for Mobile Application Development - Practical Tutorial 08 (Department of Statistics & Computer Science, University of Kelaniya).
 
-1. Install dependencies
+🚀 Features
 
-   ```bash
-   npm install
-   ```
+Local Relational Database: Uses SQLite to handle table creation, parameterized SQL queries, and aggregation.
 
-2. Start the app
+Full CRUD Operations:
 
-   ```bash
-   npx expo start
-   ```
+Create: Add new expenses with title, amount, category, and automatic current date handling.
 
-In the output, you'll find options to open the app in a
+Read: Display all recorded expenses (newest first).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Update: Select any expense card from the list to edit its details and update the record in SQLite.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Delete: Remove individual expense records from the database.
 
-## Get a fresh project
+Real-time SQL Aggregation:
 
-When you're ready, run:
+Dynamic total expenditure computation (SUM) based on the active category filter and title search query.
 
-```bash
-npm run reset-project
-```
+Filtering & Search:
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Filter expenses by categories (All, Food, Transport, Bills, Other).
 
-### Other setup steps
+Live search bar to filter expenses by title using parameterized SQL LIKE queries.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Input Validation & Safety:
 
-## Learn more
+Prevents empty titles or invalid non-positive amounts.
 
-To learn more about developing your project with Expo, look at the following resources:
+Uses parameterized queries (?) to protect against SQL injections and syntax errors.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+📁 Project Structure
 
-## Join the community
+PersonalExpenceTracker/
+├── assets/
+├── Output_Screens/             # Screenshots of application execution
+│   ├── screen_01.png
+│   ├── add_expense.png
+│   ├── filter_category.png
+│   └── edit_expense.png
+├── src/
+│   ├── app/
+│   │   ├── _layout.tsx         # Wraps application with SQLiteProvider & initializes DB
+│   │   └── index.tsx           # Main UI, Form, Filters & Expense List
+│   └── db/
+│       └── database.ts         # SQLite schema initialization & database helper queries
+├── app.json
+├── package.json
+├── tsconfig.json
+└── README.md
 
-Join our community of developers creating universal apps.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+🛠️ Setup and Installation
+
+Prerequisites
+
+Make sure you have Node.js and Expo CLI installed on your machine.
+
+Clone the repository:
+
+git clone https://github.com/<your-username>/PersonalExpenceTracker.git
+cd PersonalExpenceTracker
+
+
+Install dependencies:
+
+npm install
+
+
+Install required Expo packages:
+
+npx expo install expo-sqlite
+
+
+Run the Application:
+
+npx expo start
+
+
+Press a to open in Android Emulator / device via Expo Go.
+
+Press i to open in iOS Simulator.
